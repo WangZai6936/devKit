@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 250 84% 60%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 250 84% 60%;
+    --radius: 0.875rem;
+  }
+
+  .dark {
+    --background: 240 10% 5%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 250 84% 66%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 17%;
+    --input: 240 3.7% 17%;
+    --ring: 250 84% 66%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "tnum";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .font-mono, code, pre, .mono {
+    font-family: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+}
+
+@layer components {
+  /* Card with depth — V1 style multi-layer shadow */
+  .dk-card-shadow {
+    box-shadow: 0 1px 2px -1px hsl(var(--foreground) / 0.05), 0 4px 12px -6px hsl(var(--foreground) / 0.08);
+  }
+  .dk-card-shadow:hover {
+    box-shadow: 0 1px 3px -1px hsl(var(--foreground) / 0.08), 0 8px 20px -8px hsl(var(--foreground) / 0.12);
+  }
+
+  /* Button hover lift — V1 micro-interaction */
+  .dk-lift { transition: all 0.15s ease; }
+  .dk-lift:hover { transform: translateY(-1px); }
+  .dk-lift:active { transform: translateY(0); }
+
+  /* Bento grid */
+  .dk-bento {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+/* SQL syntax highlighting — always dark background */
+.sql-out {
+  background: #0f1115;
+  color: #e2e4ea;
+}
+.sql-kw  { color: #7dd3fc; font-weight: 600; }
+.sql-str { color: #fbbf24; }
+.sql-num { color: #c4b5fd; }
+.sql-cmt { color: #94a3b8; font-style: italic; }
+
+/* Editable grid — V1 style */
+.grid-wrap {
+  max-height: 48vh;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid hsl(var(--border));
+}
+.grid-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  font-size: 0.75rem;
+}
+.grid-table th, .grid-table td {
+  border-right: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 3px 7px;
+  min-width: 100px;
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.grid-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: hsl(var(--muted));
+  font-weight: 600;
+  text-align: left;
+  padding-right: 18px;
+}
+.grid-table thead th .th-content {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+.grid-table thead th .colname {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  outline: none;
+  border-radius: 3px;
+  padding: 0 2px;
+  vertical-align: middle;
+}
+.grid-table td[contenteditable="true"]:focus,
+.grid-table .colname[contenteditable="true"]:focus {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: -2px;
+  background: hsl(var(--primary) / 0.08);
+  white-space: pre-wrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+.grid-table tbody tr:hover { background: hsl(var(--primary) / 0.04); }
+.grid-table tbody tr:nth-child(even) { background: hsl(var(--foreground) / 0.025); }
+.grid-table tbody tr:hover:nth-child(even) { background: hsl(var(--primary) / 0.06); }
+
+/* Row number column */
+.grid-table .rownum {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: hsl(var(--muted));
+  text-align: center;
+  min-width: 52px;
+  width: 52px;
+  padding: 3px 4px;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.7rem;
+  user-select: none;
+}
+.grid-table thead .rownum { z-index: 4; }
+
+/* Type badge */
+.type-badge {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 13px;
+  vertical-align: middle;
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  font-family: "JetBrains Mono", Consolas, monospace;
+  white-space: nowrap;
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Delete buttons */
+.rowdel, .coldel {
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: hsl(var(--destructive));
+  font-size: 0.75rem;
+  padding: 0 2px;
+  line-height: 1;
+}
+.grid-table th { position: relative; }
+.coldel {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+}
+tr:hover .rowdel, th:hover .coldel { opacity: 0.85; }
+.rowdel:hover, .coldel:hover { opacity: 1; }
+
+/* Empty cell */
+.cell-empty { color: hsl(var(--muted-foreground) / 0.5); }
+
+/* Add cell */
+.addcell {
+  cursor: pointer;
+  text-align: center;
+  color: hsl(var(--muted-foreground) / 0.6);
+  font-size: 0.8rem;
+  user-select: none;
+  background: hsl(var(--card));
+  border: none;
+  min-width: 52px;
+  max-width: none;
+}
+.addcell:hover { color: hsl(var(--primary)); background: hsl(var(--primary) / 0.08); }
+
+/* Fade-in animation */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in { animation: devkitFadeIn 0.2s ease both; }
+  @keyframes devkitFadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
+  }
+}
